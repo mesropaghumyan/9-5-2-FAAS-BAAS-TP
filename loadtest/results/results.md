@@ -1,18 +1,18 @@
 # Résultats du test de charge
 
-- Date : 2026-12-11T10:47:58.050Z
-- Événement : 100 places (`af7c4089-1e35-4d7e-81d4-48533de89b15`)
-- Rafale : **300 demandes simultanées** (240 uniques + 60 renvois avec la même clé, tirés en même temps que l'original), durée 756 ms, latence p50 563 ms / p95 741 ms / max 755 ms
+- Date : 2026-12-11T10:54:03.696Z
+- Événement : 100 places (`29c239db-442f-47f3-b7e7-0d5a792c7315`)
+- Rafale : **300 demandes simultanées** (240 uniques + 60 renvois avec la même clé, tirés en même temps que l'original), durée 723 ms, latence p50 597 ms / p95 702 ms / max 716 ms
 - Résultat global : **RÉUSSI**
 
 ## Décompte par canal
 
 | Canal | Demandes | dont renvois | **Places vendues** | Réponses « réservé » | Réponses « rejoué » | Réponses « complet » |
 |---|---:|---:|---:|---:|---:|---:|
-| web (site) | 100 | 20 | **62** | 62 | 19 | 19 |
-| reseller_a | 100 | 20 | **13** | 13 | 8 | 79 |
-| reseller_b | 100 | 20 | **25** | 25 | 12 | 63 |
-| **Total** | 300 | 60 | **100** | 100 | 39 | 161 |
+| web (site) | 100 | 20 | **52** | 52 | 17 | 31 |
+| reseller_a | 100 | 20 | **20** | 20 | 7 | 73 |
+| reseller_b | 100 | 20 | **28** | 28 | 9 | 63 |
+| **Total** | 300 | 60 | **100** | 100 | 33 | 167 |
 
 ## Vérifications
 
@@ -32,5 +32,5 @@
 ## Après la rafale
 
 - Renvois tardifs (réponse perdue) : 30/30 ont reçu la réservation d'origine, aucune place en plus.
-- Confirmation des 100 places puis génération asynchrone de 100 billets en 3132 ms.
+- Confirmation des 100 places puis génération asynchrone de 100 billets en 3177 ms.
 - Le partage entre canaux dépend de l'ordre d'arrivée et varie d'une exécution à l'autre ; le total est toujours 100.

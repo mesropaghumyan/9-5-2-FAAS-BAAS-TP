@@ -39,6 +39,11 @@ const remaining = (page, title) => page.evaluate((title) => {
   const row = [...document.querySelectorAll('tr')].find((tr) => tr.innerText.startsWith(title))
   return row?.querySelectorAll('td')[3]?.innerText
 }, title)
+// Attend (10 s max) que la page affiche la valeur attendue : le temps réel est asynchrone
+const waitRemaining = async (page, title, expected) => {
+  for (const t0 = Date.now(); Date.now() - t0 < 10000; await sleep(200)) if ((await remaining(page, title)) === expected) return true
+  return false
+}
 
 const title = `Concert E2E ${run}`
 const org = await signup('organizer')
@@ -56,8 +61,7 @@ ok('participant : pas de formulaire de création', !(await text(part)).includes(
 
 await part.evaluate((title) => [...document.querySelectorAll('tr')].find((tr) => tr.innerText.startsWith(title)).querySelector('button').click(), title)
 ok('participant : réservation en attente avec compte à rebours', await waitText(part, 'À confirmer avant'))
-await sleep(1500)
-ok('temps réel : l\'organisateur voit 2 / 3 sans recharger', (await remaining(org, title)) === '2 / 3')
+ok('temps réel : l\'organisateur voit 2 / 3 sans recharger', await waitRemaining(org, title, '2 / 3'))
 
 const SR = process.env.SUPABASE_SERVICE_ROLE_KEY
 const [{ id: evId }] = await (await fetch(`${SUPABASE_URL}/rest/v1/events?select=id&title=eq.${encodeURIComponent(title)}`,
@@ -66,8 +70,7 @@ const rr = await fetch(`${OPENFAAS}/function/reseller-api/reservations`, {
   method: 'POST', headers: { 'X-API-Key': RESELLER_KEY, 'Idempotency-Key': `e2e-${run}`, 'Content-Type': 'application/json' },
   body: JSON.stringify({ event_id: evId }) })
 ok(`revendeur A réserve via l'API (${rr.status})`, rr.status === 201)
-await sleep(1500)
-ok('temps réel : vente revendeur visible des deux côtés (1 / 3)', (await remaining(org, title)) === '1 / 3' && (await remaining(part, title)) === '1 / 3')
+ok("temps réel : vente revendeur visible des deux côtés (1 / 3)", (await waitRemaining(org, title, "1 / 3")) && (await waitRemaining(part, title, "1 / 3")))
 await part.screenshot({ path: `${SHOTS}/1-participant-pending.png`, fullPage: true })
 
 await part.locator('::-p-text(Confirmer)').click()
@@ -87,8 +90,7 @@ await org.screenshot({ path: `${SHOTS}/3-organizer-sales.png`, fullPage: true })
 
 await part.locator('::-p-text(Annuler)').click()
 ok('participant : annulation', await waitText(part, 'Annulée'))
-await sleep(1500)
-ok('temps réel : place libérée côté organisateur (2 / 3)', (await remaining(org, title)) === '2 / 3')
+ok("temps réel : place libérée côté organisateur (2 / 3)", await waitRemaining(org, title, "2 / 3"))
 
 await browser.close()
 console.log(`Captures d'écran : ${SHOTS}`)

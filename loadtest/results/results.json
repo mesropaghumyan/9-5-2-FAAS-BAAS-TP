@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-11T10:47:58.050Z",
+  "date": "2026-12-11T10:54:03.696Z",
   "event": {
-    "id": "af7c4089-1e35-4d7e-81d4-48533de89b15",
+    "id": "29c239db-442f-47f3-b7e7-0d5a792c7315",
     "capacity": 100,
     "seats_taken": 100
   },
@@ -9,36 +9,36 @@
     "requests": 300,
     "unique": 240,
     "replays": 60,
-    "duration_ms": 756,
+    "duration_ms": 723,
     "latency_ms": {
-      "p50": 563,
-      "p95": 741,
-      "max": 755
+      "p50": 597,
+      "p95": 702,
+      "max": 716
     }
   },
   "per_channel": {
     "web": {
       "requests": 100,
       "replays": 20,
-      "seats_sold": 62,
-      "responses_reserved": 62,
-      "responses_replayed": 19,
-      "responses_sold_out": 19
+      "seats_sold": 52,
+      "responses_reserved": 52,
+      "responses_replayed": 17,
+      "responses_sold_out": 31
     },
     "reseller_a": {
       "requests": 100,
       "replays": 20,
-      "seats_sold": 13,
-      "responses_reserved": 13,
-      "responses_replayed": 8,
-      "responses_sold_out": 79
+      "seats_sold": 20,
+      "responses_reserved": 20,
+      "responses_replayed": 7,
+      "responses_sold_out": 73
     },
     "reseller_b": {
       "requests": 100,
       "replays": 20,
-      "seats_sold": 25,
-      "responses_reserved": 25,
-      "responses_replayed": 12,
+      "seats_sold": 28,
+      "responses_reserved": 28,
+      "responses_replayed": 9,
       "responses_sold_out": 63
     }
   },
@@ -50,7 +50,7 @@
     "confirmed": 100,
     "ready": 100,
     "rows": 100,
-    "duration_ms": 3132
+    "duration_ms": 3177
   },
   "unexpected": [],
   "checks": [
