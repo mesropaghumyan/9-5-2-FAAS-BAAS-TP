@@ -88,15 +88,35 @@ check('un utilisateur ne voit que son propre profil', profilesSeen?.length === 1
 const hashRead = await p1.client.from('channels').select('api_key_hash')
 check('l\'empreinte des clés revendeurs est illisible', refused(hashRead))
 
-console.log('\n== Réservations')
-// Données préparées avec la clé service (les RPC de réservation viennent en phase 2)
+console.log('\n== Réservations (RPC)')
+const b1 = await p1.client.rpc('book_seat', { p_event_id: evA.id })
+const b2 = await p2.client.rpc('book_seat', { p_event_id: evB.id })
+check('un participant réserve via la RPC (canal web imposé)', b1.data?.channel_id === 'web' && b2.data?.status === 'pending', b1.error?.message)
+// Une vente revendeur sur l'événement A (préparée avec la clé service, comme le fait reseller-api)
+const b3 = await admin.rpc('reseller_reserve', { p_channel_id: 'reseller_a', p_event_id: evA.id, p_idempotency_key: `rls-${run}` })
+const res = [b1.data, b2.data, b3.data]
+const [resP1] = res
+
+check('une seule réservation active par participant et par événement',
+  (await p1.client.rpc('book_seat', { p_event_id: evA.id })).error?.message === 'already_booked')
+check('un organisateur ne peut pas réserver', !!(await orgA.client.rpc('book_seat', { p_event_id: evB.id })).error)
+check('un visiteur non connecté ne peut pas réserver', !!(await anonClient().rpc('book_seat', { p_event_id: evA.id })).error)
+check('un utilisateur ne peut pas appeler l\'API revendeur (réserver au nom d\'un canal)',
+  !!(await p1.client.rpc('reseller_reserve', { p_channel_id: 'reseller_a', p_event_id: evB.id, p_idempotency_key: `x-${run}` })).error)
+check('le cœur SQL (schéma private) n\'est pas exposé par l\'API',
+  !!(await p1.client.schema('private').rpc('reserve_seat', { p_event_id: evB.id, p_channel_id: 'web', p_idempotency_key: `y-${run}`, p_user_id: p1.id })).error)
+check('un participant ne peut pas annuler la réservation d\'un autre',
+  !!(await p2.client.rpc('cancel_reservation', { p_reservation_id: resP1.id })).error)
+check('un participant ne peut pas confirmer la réservation d\'un autre',
+  !!(await p2.client.rpc('confirm_reservation', { p_reservation_id: resP1.id })).error)
+const sales = await orgA.client.rpc('sales_by_channel', { p_event_id: evA.id })
+const byCh = Object.fromEntries((sales.data ?? []).map((s) => [s.channel_id, s.pending]))
+check('l\'organisateur voit les ventes de son événement par canal', byCh.web === 1 && byCh.reseller_a === 1, sales.error?.message)
+check('un autre organisateur ne voit pas ces ventes', !!(await orgB.client.rpc('sales_by_channel', { p_event_id: evA.id })).error)
+check('un participant ne voit pas les ventes par canal', !!(await p1.client.rpc('sales_by_channel', { p_event_id: evA.id })).error)
+
 const exp = new Date(Date.now() + 6e5).toISOString()
 const mk = (event_id, user_id, channel_id) => ({ event_id, user_id, channel_id, idempotency_key: crypto.randomUUID(), expires_at: exp })
-const { data: res, error: resErr } = await admin.from('reservations').insert([
-  mk(evA.id, p1.id, 'web'), mk(evB.id, p2.id, 'web'), mk(evA.id, null, 'reseller_a'),
-]).select()
-if (resErr) throw resErr
-const [resP1] = res
 
 const ids = async (u) => ((await u.client.from('reservations').select('id')).data ?? []).map((r) => r.id).sort()
 const sameSet = (a, b) => JSON.stringify(a) === JSON.stringify([...b].sort())

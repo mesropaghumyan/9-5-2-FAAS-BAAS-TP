@@ -1,0 +1,19 @@
+# Fonctions OpenFaaS. Déploiement : ../scripts/deploy-functions.sh
+# Les images sont construites et poussées sur localhost:5050, puis déployées sous
+# le nom 172.28.0.1:5050 (voir infra/k3d-registries.yaml pour l'explication).
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080
+
+functions:
+  reseller-api:
+    lang: node22
+    handler: ./reseller-api
+    image: ${REGISTRY:-localhost:5050}/reseller-api:${TAG:-dev}
+    environment:
+      SUPABASE_URL: http://host.docker.internal:54321
+    secrets:
+      - supabase-service-role-key
+    labels:
+      com.openfaas.scale.min: "1"

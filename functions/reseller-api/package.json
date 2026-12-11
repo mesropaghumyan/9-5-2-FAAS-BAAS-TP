@@ -1,0 +1,8 @@
+{
+  "name": "reseller-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API des revendeurs (OpenFaaS, synchrone)",
+  "main": "handler.js",
+  "scripts": { "test": "node --check handler.js" }
+}
