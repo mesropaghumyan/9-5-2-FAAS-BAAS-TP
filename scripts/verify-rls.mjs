@@ -115,6 +115,9 @@ check('l\'organisateur voit les ventes de son événement par canal', byCh.web =
 check('un autre organisateur ne voit pas ces ventes', !!(await orgB.client.rpc('sales_by_channel', { p_event_id: evA.id })).error)
 check('un participant ne voit pas les ventes par canal', !!(await p1.client.rpc('sales_by_channel', { p_event_id: evA.id })).error)
 
+const capDown = await orgA.client.from('events').update({ capacity: 1 }).eq('id', evA.id).select()
+check('la capacité ne peut pas descendre sous les places déjà prises (2 ici)', !!capDown.error, JSON.stringify(capDown.data))
+
 const exp = new Date(Date.now() + 6e5).toISOString()
 const mk = (event_id, user_id, channel_id) => ({ event_id, user_id, channel_id, idempotency_key: crypto.randomUUID(), expires_at: exp })
 

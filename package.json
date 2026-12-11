@@ -6,9 +6,13 @@
   "scripts": {
     "verify:rls": "node --env-file=.env scripts/verify-rls.mjs",
     "loadtest": "node --env-file=.env loadtest/run.mjs",
-    "test:tickets": "node --env-file=.env scripts/test-tickets.mjs"
+    "test:tickets": "node --env-file=.env scripts/test-tickets.mjs",
+    "test:e2e": "node --env-file=.env scripts/e2e-front.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
   }
 }
