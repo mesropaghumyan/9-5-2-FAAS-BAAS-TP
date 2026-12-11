@@ -1,0 +1,14 @@
+# Registre local k3d (conteneur "billetterie-registry", port hôte 5050).
+# - localhost:5050   : nom utilisé depuis l'hôte pour pousser les images.
+# - 172.28.0.1:5050  : nom utilisé dans les déploiements OpenFaaS. OpenFaaS CE vérifie qu'une
+#   image est lisible anonymement (HEAD depuis le pod faas-netes) ; avec une IP privée
+#   (RFC 1918), go-containerregistry accepte le HTTP, et 172.28.0.1 est la passerelle du réseau
+#   Docker du cluster (sous-réseau fixé à la création), qui redirige vers le port 5050 publié.
+# Dans les deux cas, containerd tire en réalité depuis le registre via le réseau Docker.
+mirrors:
+  "localhost:5050":
+    endpoint:
+      - http://billetterie-registry:5000
+  "172.28.0.1:5050":
+    endpoint:
+      - http://billetterie-registry:5000

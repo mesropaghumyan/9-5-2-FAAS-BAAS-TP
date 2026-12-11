@@ -1,0 +1,24 @@
+# Document du formateur (non redistribué)
+sujet.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.local
+front/.env.local
+
+# Dépendances / builds
+node_modules/
+dist/
+functions/build/
+functions/template/
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# Divers
+.DS_Store
+*.log
