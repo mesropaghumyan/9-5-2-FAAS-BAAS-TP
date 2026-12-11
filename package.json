@@ -1,0 +1,13 @@
+{
+  "name": "billetterie-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Scripts de vérification (RLS) et test de charge",
+  "scripts": {
+    "verify:rls": "node --env-file=.env scripts/verify-rls.mjs",
+    "loadtest": "node --env-file=.env loadtest/run.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}
