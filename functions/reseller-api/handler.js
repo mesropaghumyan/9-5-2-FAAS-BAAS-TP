@@ -16,6 +16,8 @@ const crypto = require('crypto')
 const fs = require('fs')
 
 const SUPABASE_URL = process.env.SUPABASE_URL
+// URL donnée aux clients (les URL signées doivent être joignables hors du cluster)
+const PUBLIC_URL = process.env.SUPABASE_PUBLIC_URL || SUPABASE_URL
 const SERVICE_KEY = fs.readFileSync('/var/openfaas/secrets/supabase-service-role-key', 'utf8').trim()
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -102,7 +104,7 @@ async function route(event, channel) {
     const qr = rows[0].tickets?.status === 'ready' && rows[0].tickets.qr_path
     if (qr) {
       const s = await db(`/storage/v1/object/sign/tickets/${qr}`, { method: 'POST', body: { expiresIn: 3600 } })
-      out.ticket_url = `${SUPABASE_URL}/storage/v1${s.signedURL}`
+      out.ticket_url = `${PUBLIC_URL}/storage/v1${s.signedURL}`
     }
     return [200, out]
   }

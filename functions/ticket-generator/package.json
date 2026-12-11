@@ -1,0 +1,9 @@
+{
+  "name": "ticket-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Génération asynchrone des billets (QR code) - OpenFaaS",
+  "main": "handler.js",
+  "scripts": { "test": "node --check handler.js" },
+  "dependencies": { "qrcode": "^1.5.4" }
+}

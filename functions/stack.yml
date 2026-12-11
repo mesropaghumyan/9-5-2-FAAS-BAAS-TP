@@ -13,7 +13,18 @@ functions:
     image: ${REGISTRY:-localhost:5050}/reseller-api:${TAG:-dev}
     environment:
       SUPABASE_URL: http://host.docker.internal:54321
+      SUPABASE_PUBLIC_URL: http://127.0.0.1:54321
     secrets:
       - supabase-service-role-key
     labels:
       com.openfaas.scale.min: "1"
+
+  ticket-generator:
+    lang: node22
+    handler: ./ticket-generator
+    image: ${REGISTRY:-localhost:5050}/ticket-generator:${TAG:-dev}
+    environment:
+      SUPABASE_URL: http://host.docker.internal:54321
+    secrets:
+      - supabase-service-role-key
+      - ticket-webhook-secret
