@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-11T10:47:58.050Z",
+  "event": {
+    "id": "af7c4089-1e35-4d7e-81d4-48533de89b15",
+    "capacity": 100,
+    "seats_taken": 100
+  },
+  "burst": {
+    "requests": 300,
+    "unique": 240,
+    "replays": 60,
+    "duration_ms": 756,
+    "latency_ms": {
+      "p50": 563,
+      "p95": 741,
+      "max": 755
+    }
+  },
+  "per_channel": {
+    "web": {
+      "requests": 100,
+      "replays": 20,
+      "seats_sold": 62,
+      "responses_reserved": 62,
+      "responses_replayed": 19,
+      "responses_sold_out": 19
+    },
+    "reseller_a": {
+      "requests": 100,
+      "replays": 20,
+      "seats_sold": 13,
+      "responses_reserved": 13,
+      "responses_replayed": 8,
+      "responses_sold_out": 79
+    },
+    "reseller_b": {
+      "requests": 100,
+      "replays": 20,
+      "seats_sold": 25,
+      "responses_reserved": 25,
+      "responses_replayed": 12,
+      "responses_sold_out": 63
+    }
+  },
+  "late_replays": {
+    "sent": 30,
+    "same_reservation": 30
+  },
+  "tickets": {
+    "confirmed": 100,
+    "ready": 100,
+    "rows": 100,
+    "duration_ms": 3132
+  },
+  "unexpected": [],
+  "checks": [
+    {
+      "name": "exactement 100 places vendues (events.seats_taken)",
+      "ok": true,
+      "value": "100"
+    },
+    {
+      "name": "exactement 100 réservations actives en base",
+      "ok": true,
+      "value": "100"
+    },
+    {
+      "name": "100 réservations distinctes renvoyées aux clients",
+      "ok": true,
+      "value": "100"
+    },
+    {
+      "name": "aucun doublon (canal, clé d'idempotence) en base",
+      "ok": true,
+      "value": "0"
+    },
+    {
+      "name": "aucune clé rejouée n'a obtenu une seconde réservation",
+      "ok": true,
+      "value": "0"
+    },
+    {
+      "name": "aucun participant web avec deux places",
+      "ok": true,
+      "value": "0"
+    },
+    {
+      "name": "renvois tardifs : même réservation renvoyée, rien de plus vendu",
+      "ok": true,
+      "value": "30/30"
+    },
+    {
+      "name": "seules réponses : réservé, rejoué ou complet (aucune erreur serveur)",
+      "ok": true,
+      "value": "0"
+    },
+    {
+      "name": "100 confirmations",
+      "ok": true,
+      "value": "100"
+    },
+    {
+      "name": "100 billets générés et prêts (1 par réservation)",
+      "ok": true,
+      "value": "100 prêts / 100"
+    }
+  ],
+  "passed": true
+}
